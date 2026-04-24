@@ -5,8 +5,6 @@ import productsJson from "../../../public/products.json" assert { type: 'json' }
 import axios from "axios";
 
 jest.mock("axios");
-const mockedAxios = axios as jest.Mocked<typeof axios>;
-const products: Product[] = productsJson as unknown as Product[];
 
 type Product = {
   id: string;
@@ -16,6 +14,8 @@ type Product = {
   quantityInStock: number;
 }
 
+const mockedAxios = axios as jest.Mocked<typeof axios>;
+const products: Product[] = productsJson as unknown as Product[];
 const mockFetch = (data: Product[]) => {
   global.fetch = jest.fn(() =>
     Promise.resolve({
