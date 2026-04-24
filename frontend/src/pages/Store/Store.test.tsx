@@ -1,13 +1,22 @@
 import { render } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import Store from "./Store";
-import products from "../../../public/products.json";
+import productsJson from "../../../public/products.json" assert { type: 'json' };
 import axios from "axios";
 
 jest.mock("axios");
-const mockedAxios = axios as jest.Mocked<typeof axios>;
 
-const mockFetch = (data: any) => {
+type Product = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  quantityInStock: number;
+}
+
+const mockedAxios = axios as jest.Mocked<typeof axios>;
+const products: Product[] = productsJson as unknown as Product[];
+const mockFetch = (data: Product[]) => {
   global.fetch = jest.fn(() =>
     Promise.resolve({
       json: () => data,
@@ -15,7 +24,7 @@ const mockFetch = (data: any) => {
   ) as jest.Mock;
 };
 
-const mockAxiosPost = (data: any) => {
+const mockAxiosPost = (data: Product[]) => {
   mockedAxios.post.mockResolvedValue({ data });
 };
 

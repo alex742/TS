@@ -2,6 +2,7 @@
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src",
+    "types": ["jest", "node"],
     "moduleResolution": "node",
     "esModuleInterop": true,
     "strict": true,

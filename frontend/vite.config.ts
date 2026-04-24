@@ -7,7 +7,7 @@ export default defineConfig({
     proxy:{
       '/api/get-products' : {
         target: 'http://localhost:5173',
-        rewrite: (path) => '/products.json',
+        rewrite: () => '/products.json',
       }
     }
   }
